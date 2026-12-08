@@ -5,8 +5,14 @@ SENTENCE = "Show progress toward the next badge beside a one-tap daily check-in 
 REPOSITORY_ROOT = Path(__file__).resolve().parent
 OUTPUT_DIRECTORY = Path("/output")
 
-if not OUTPUT_DIRECTORY.exists():
-    OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output"
+def write_entry():
+    global OUTPUT_DIRECTORY
+    if not OUTPUT_DIRECTORY.exists():
+        OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output"
 
-OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
-(OUTPUT_DIRECTORY / "entry.txt").write_text(SENTENCE, encoding="utf-8")
+    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    (OUTPUT_DIRECTORY / "entry.txt").write_text(SENTENCE, encoding="utf-8")
+
+
+# Each check-in advances badge progress, bringing users back tomorrow.
+write_entry()
